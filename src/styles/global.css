@@ -345,3 +345,10 @@ video {
   max-width: 100%;
   height: auto;
 }
+
+/* 수치 열·계산 결과 고정폭 정렬 (Anti-Slop CLS 방지) */
+table td,
+table th,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
