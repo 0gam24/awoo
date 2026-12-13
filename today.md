@@ -2,9 +2,9 @@
 
 > 매일 06:00 KST `sync-issues` cron 직후 `scripts/update-today-md.mjs` 자동 실행.
 > 최근 30일치 누적. 더 오래된 기록은 git history 참조.
-> 마지막 갱신: 2026-12-13 07:48 KST
+> 마지막 갱신: 2026-12-14 07:22 KST
 
-## 2026-12-13 (오늘)
+## 2026-12-14 (오늘)
 
 _신규/갱신 콘텐츠 없음._
 
@@ -109,31 +109,3 @@ _신규/갱신 콘텐츠 없음._
 ### ✏️ 갱신된 지원금 (1건)
 - [(김해시서부보건소)난임부부 시술 약제비 지원(난임시술 후 원외처방 약제비 청구)](https://awoo.or.kr/subsidies/couple-health-support-000613/) — 경상남도 김해시
   - 난임부부시술비 지원 대상자 시술과 직접관 관련 있는 약제비지원(지원금 한도 내)
-
-## 2026-11-13
-
-### ✏️ 갱신된 지원금 (12건)
-- [해녀복 및 잠수장비 지원](https://awoo.or.kr/subsidies/support-001156/) — 제주특별자치도
-  - 해녀들에게 해녀복 및 잠수장비를 지원
-- [신규해녀 초기정착금 지원](https://awoo.or.kr/subsidies/settlement-support-001157/) — 제주특별자치도
-  - 제주특별자치도내 신규해녀 1인당 월 50만원(3개년 간 지원)
-- [고령해녀 은퇴수당 지원](https://awoo.or.kr/subsidies/allowance-support-001158/) — 제주특별자치도
-  - 만 75세 이상 은퇴해녀 월 50만원(3개년 간 지급)
-- [신규해녀 어촌계 가입비 지원](https://awoo.or.kr/subsidies/support-001159/) — 제주특별자치도
-  - 어촌계 신규가입 희망자에 가입비 지원 1,000천원/1인당(초과 가입비는 가입자 부담)
-- [해녀 진료비 지원](https://awoo.or.kr/subsidies/support-001160/) — 제주특별자치도
-  - 전현직 해녀 대상「국민건강보험법」상 요양 급여대상 외래진료비의 본인부담금 지원
-- [고령해녀 현업수당 지원](https://awoo.or.kr/subsidies/allowance-support-001161/) — 제주특별자치도
-  - 만 70세 이상 현업 고령해녀 대상 수당 지원
-- [청년어업인 영어정착지원](https://awoo.or.kr/subsidies/youth-settlement-support-001162/) — 제주특별자치도
-  - 청년어업인 대상 최대 월 110만원 최장 3년 지원
-- [수산업경영인 선발 및 지원](https://awoo.or.kr/subsidies/support-001163/) — 제주특별자치도
-  - 수산업경영인 선정 및 융자지원
-- [조건불리지역 직불게 지급](https://awoo.or.kr/subsidies/regional-001164/) — 제주특별자치도
-  - 제주특별자치도 읍면동 지역(도 농어촌지역 고시 지역에 한함) 거주 어업인에 직불금 지급
-- [소규모어가 직불금 지급](https://awoo.or.kr/subsidies/subsidy-001165/) — 제주특별자치도
-  - 소규모어가 범위에 해당하는 어업인에 어가당 120만원 지급
-- [경영이양 직불금 지급](https://awoo.or.kr/subsidies/subsidy-001166/) — 제주특별자치도
-  - 어촌계원 자격이양시 직불금 지급
-- [2026년 강원특별자치도 장애인 평생교육이용권(우수)](https://awoo.or.kr/subsidies/disability-voucher-education-special-400009/) — 재단법인강원인재원
-  - 장애인 평생교육이용권 지원(1인 35만원)
