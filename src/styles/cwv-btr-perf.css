@@ -1,0 +1,29 @@
+/* 공용 에셋: Core Web Vitals (INP/CLS) · AdSense Begin-to-Render (BTR) 경량 성능 보강
+ * 기준: Chrome Dev INP Presentation Delay(contain/content-visibility) + Baseline CSS
+ * 원본 위치: assets/styles/cwv-btr-perf.css (9개 사이트 복사본 동일 유지)
+ */
+
+/* 1. 광고 슬롯 스타일·레이아웃 격리 — 광고 DOM 변경 시 전역 리플로우/스타일 재계산 차단(INP 보호) */
+.ad-slot,
+ins.adsbygoogle {
+  contain: layout style;
+}
+
+/* 2. 오프스크린 푸터 렌더링 지연 — 초기 메인스레드·INP 여유 확보(상단 LCP 영역 비영향) */
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+/* 3. 한국어 주요 제목 균형 줄바꿈 — 미지원 브라우저는 자동 무시(graceful degradation) */
+main h1,
+main h2,
+article h1,
+article h2 {
+  text-wrap: balance;
+}
+
+/* 4. 네이티브 textarea 자동 높이 조절 — JS 없이 폼 UX 경량화(지원 브라우저 점진 적용) */
+textarea {
+  field-sizing: content;
+}

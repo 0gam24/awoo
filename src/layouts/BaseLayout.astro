@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import '@/styles/cwv-btr-perf.css';
 import Footer from '@/components/Footer.astro';
 import HotkeyNav from '@/components/HotkeyNav.astro';
 import TopBar from '@/components/TopBar.astro';
@@ -125,7 +126,12 @@ const showAds = !ADS_RECOVERY_PAUSE && !noindex && !POLICY_PATHS.has(normalizedP
         정책·약관 페이지와 noindex(404·thin) 페이지에는 미주입 (showAds 가드).
         CSP: script-src/connect-src/frame-src 에 googlesyndication·doubleclick·adtrafficquality(광고 품질 확인) 허용 (public/_headers). */}
     {showAds && (
-      <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7830821732287404" crossorigin="anonymous"></script>
+      <>
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin />
+        <link rel="dns-prefetch" href="https://adservice.google.com" />
+        <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7830821732287404" crossorigin="anonymous"></script>
+      </>
     )}
 
     <title>{title}</title>
