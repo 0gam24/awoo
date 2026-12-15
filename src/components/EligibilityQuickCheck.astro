@@ -1,0 +1,333 @@
+---
+export interface QuickCheckItem {
+  id: string;
+  label: string;
+  hint?: string;
+  required?: boolean;
+}
+
+export interface QuickCheckResult {
+  title: string;
+  desc: string;
+}
+
+export interface QuickCheckConfig {
+  title: string;
+  subtitle: string;
+  officialUrl: string;
+  officialLabel: string;
+  sourceNote: string;
+  passThreshold: number;
+  items: QuickCheckItem[];
+  results: {
+    pass: QuickCheckResult;
+    partial: QuickCheckResult;
+    fail: QuickCheckResult;
+  };
+}
+
+interface Props {
+  config: QuickCheckConfig;
+}
+
+const { config } = Astro.props;
+const serializedConfig = JSON.stringify(config).replace(/</g, '\\u003c');
+---
+
+<section class="mcw-eqc" aria-label={config.title}>
+  <div class="mcw-eqc-head">
+    <h2 class="mcw-eqc-title">{config.title}</h2>
+    <p class="mcw-eqc-sub">{config.subtitle}</p>
+  </div>
+
+  <ul class="mcw-eqc-list">
+    {config.items.map((item, idx) => (
+      <li>
+        <label class="mcw-eqc-item">
+          <input
+            type="checkbox"
+            class="mcw-eqc-check"
+            data-required={item.required ? '1' : '0'}
+            id={`mcw-eqc-${item.id || idx}`}
+          />
+          <span>
+            <span class="mcw-eqc-label">
+              {item.label}{item.required ? ' (필수)' : ''}
+            </span>
+            {item.hint && <span class="mcw-eqc-hint">{item.hint}</span>}
+          </span>
+        </label>
+      </li>
+    ))}
+  </ul>
+
+  <div class="mcw-eqc-result status-fail" aria-live="polite">
+    <p class="mcw-eqc-status">{config.results.fail.title}</p>
+    <p class="mcw-eqc-desc">{config.results.fail.desc}</p>
+    <div class="mcw-eqc-actions">
+      <a class="mcw-eqc-btn" href={config.officialUrl} target="_blank" rel="noopener noreferrer">
+        {config.officialLabel}<span class="sr-only"> (새 창)</span>
+      </a>
+      <button type="button" class="mcw-eqc-reset">선택 초기화</button>
+    </div>
+  </div>
+  <p class="mcw-eqc-note">{config.sourceNote}</p>
+
+  <script type="application/json" class="mcw-eqc-data" set:html={serializedConfig} />
+</section>
+
+<script is:inline>
+  (() => {
+    function initQuickCheck(root) {
+      if (!root || root.dataset.mcwEqcInit === '1') return;
+      const dataEl = root.querySelector('.mcw-eqc-data');
+      if (!dataEl) return;
+      let cfg;
+      try {
+        cfg = JSON.parse(dataEl.textContent || '{}');
+      } catch {
+        return;
+      }
+      const listEl = root.querySelector('.mcw-eqc-list');
+      const resultEl = root.querySelector('.mcw-eqc-result');
+      const statusEl = root.querySelector('.mcw-eqc-status');
+      const descEl = root.querySelector('.mcw-eqc-desc');
+      const resetEl = root.querySelector('.mcw-eqc-reset');
+      if (!listEl || !resultEl || !statusEl || !descEl) return;
+
+      root.dataset.mcwEqcInit = '1';
+      const checks = Array.from(listEl.querySelectorAll('.mcw-eqc-check'));
+      const entries = checks.map((input) => ({
+        input,
+        label: input.closest('.mcw-eqc-item'),
+        required: input.dataset.required === '1',
+      }));
+
+      function update() {
+        let checkedCount = 0;
+        let requiredAllMet = true;
+        for (const entry of entries) {
+          const checked = entry.input.checked;
+          if (entry.label) entry.label.classList.toggle('is-checked', checked);
+          if (checked) checkedCount += 1;
+          if (entry.required && !checked) requiredAllMet = false;
+        }
+
+        const threshold = Number(cfg.passThreshold) || entries.length || 1;
+        const results = cfg.results || {};
+        resultEl.classList.remove('status-pass', 'status-partial', 'status-fail');
+
+        if (checkedCount === 0) {
+          const failInfo = results.fail || { title: '조건을 선택해 주세요', desc: '' };
+          resultEl.classList.add('status-fail');
+          statusEl.textContent = failInfo.title;
+          descEl.textContent = failInfo.desc;
+        } else if (requiredAllMet && checkedCount >= threshold) {
+          const passInfo = results.pass || { title: '신청 대상 가능성 높음', desc: '' };
+          resultEl.classList.add('status-pass');
+          statusEl.textContent = `${passInfo.title} (${checkedCount}/${entries.length} 충족)`;
+          descEl.textContent = passInfo.desc;
+        } else {
+          const partialInfo = results.partial || { title: '일부 요건 추가 확인 필요', desc: '' };
+          resultEl.classList.add('status-partial');
+          statusEl.textContent = `${partialInfo.title} (${checkedCount}/${entries.length} 충족)`;
+          descEl.textContent = partialInfo.desc;
+        }
+      }
+
+      for (const entry of entries) {
+        entry.input.addEventListener('change', update);
+      }
+      if (resetEl) {
+        resetEl.addEventListener('click', () => {
+          for (const entry of entries) entry.input.checked = false;
+          update();
+        });
+      }
+      update();
+    }
+
+    function boot() {
+      document.querySelectorAll('.mcw-eqc').forEach(initQuickCheck);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  })();
+</script>
+
+<style>
+  .mcw-eqc {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 1.25rem 0;
+    padding: 1.25rem;
+    background: var(--surface-2, #f5f5f7);
+    border: 1px solid var(--border, #d2d2d7);
+    border-radius: var(--radius-md, 12px);
+    color: var(--text, #1d1d1f);
+    font-size: 1rem;
+    line-height: 1.6;
+    word-break: keep-all;
+    font-variant-numeric: tabular-nums;
+  }
+  .mcw-eqc *,
+  .mcw-eqc *::before,
+  .mcw-eqc *::after {
+    box-sizing: border-box;
+  }
+  .mcw-eqc-head {
+    margin-bottom: 0.9rem;
+  }
+  .mcw-eqc-title {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text, #1d1d1f);
+  }
+  .mcw-eqc-sub {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--text-2, #6e6e73);
+  }
+  .mcw-eqc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mcw-eqc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.75rem 0.875rem;
+    background: var(--surface, #ffffff);
+    border: 1px solid var(--border, #d2d2d7);
+    border-radius: var(--radius-sm, 8px);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .mcw-eqc-item:hover {
+    border-color: var(--border-2, #86868b);
+  }
+  .mcw-eqc-item.is-checked {
+    border-color: var(--color-success, #008559);
+    background: color-mix(in srgb, var(--color-success, #008559) 8%, var(--surface, #ffffff));
+  }
+  .mcw-eqc-check {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    margin: 2px 0 0;
+    accent-color: var(--color-success, #008559);
+    cursor: pointer;
+  }
+  .mcw-eqc-label {
+    display: block;
+    font-weight: 600;
+    color: var(--text, #1d1d1f);
+  }
+  .mcw-eqc-hint {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.875rem;
+    color: var(--text-2, #6e6e73);
+  }
+  .mcw-eqc-result {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-sm, 8px);
+    border: 1px solid var(--border, #d2d2d7);
+    background: var(--surface, #ffffff);
+  }
+  .mcw-eqc-result.status-pass {
+    border-color: #86efac;
+    background: #dcfce7;
+    color: #14532d;
+  }
+  .mcw-eqc-result.status-partial {
+    border-color: #fcd34d;
+    background: #fef3c7;
+    color: #78350f;
+  }
+  .mcw-eqc-result.status-fail {
+    border-color: var(--border, #d2d2d7);
+    background: var(--surface, #ffffff);
+    color: var(--text, #1d1d1f);
+  }
+  :global([data-theme='dark']) .mcw-eqc-result.status-pass {
+    border-color: #166534;
+    background: #052e16;
+    color: #dcfce7;
+  }
+  :global([data-theme='dark']) .mcw-eqc-result.status-partial {
+    border-color: #b45309;
+    background: #451a03;
+    color: #fef3c7;
+  }
+  .mcw-eqc-status {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .mcw-eqc-desc {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .mcw-eqc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.875rem;
+  }
+  .mcw-eqc-btn,
+  .mcw-eqc-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-sm, 8px);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mcw-eqc-btn {
+    background: var(--accent, #0071e3);
+    color: var(--on-accent, #ffffff);
+    border: 1px solid var(--accent, #0071e3);
+  }
+  .mcw-eqc-reset {
+    background: var(--surface, #ffffff);
+    color: var(--text, #1d1d1f);
+    border: 1px solid var(--border, #d2d2d7);
+  }
+  .mcw-eqc-note {
+    margin: 0.75rem 0 0;
+    font-size: 0.8125rem;
+    color: var(--text-2, #6e6e73);
+  }
+  @media (max-width: 420px) {
+    .mcw-eqc {
+      padding: 1rem;
+    }
+    .mcw-eqc-btn,
+    .mcw-eqc-reset {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mcw-eqc-item {
+      transition: none;
+    }
+  }
+</style>

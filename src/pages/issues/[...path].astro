@@ -1,5 +1,6 @@
 ---
 import Container from '@/components/Container.astro';
+import EligibilityQuickCheck, { type QuickCheckConfig } from '@/components/EligibilityQuickCheck.astro';
 import Icon from '@/components/Icon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatWon } from '@/data/site-data';
@@ -66,6 +67,7 @@ interface PostData {
   relatedSubsidies: string[];
   relatedPersonas: string[];
   sources: Source[];
+  quickCheck?: QuickCheckConfig;
   publishedAt: string;
   date: string;
 }
@@ -358,7 +360,7 @@ const articleSchema = {
   ...(citationList.length > 0 ? { citation: citationList } : {}),
   // Cycle #88: NewsArticle 한국어 신호 — Naver Yeti·SmartBlock 인식 강화
   // dateline = 발신지, copyrightHolder/Year = entity 그래프 + 저작권 신호
-  dateline: '지원금가이드',
+  dateline: '아우혜택',
   copyrightHolder: { '@id': 'https://awoo.or.kr/#organization' },
   copyrightYear: new Date(post.publishedAt).getUTCFullYear(),
   // Cycle #88 P5: potentialAction (ApplyAction) — Google AI Overviews "do" intent 노출 자격.
@@ -609,7 +611,7 @@ const pillarMatch = PILLAR_RULES.find((r) => r.re.test(pillarHay)) ?? null;
 ---
 
 <BaseLayout
-  title={`${post.title} | 지원금가이드`}
+  title={`${post.title} | 아우혜택`}
   description={post.metaDescription}
   activeNav="/issues/"
   breadcrumbs={breadcrumbs}
@@ -819,6 +821,9 @@ const pillarMatch = PILLAR_RULES.find((r) => r.re.test(pillarHay)) ?? null;
             </ul>
           </aside>
         )}
+
+        {/* 1분 자격 자가진단 — 공용 위젯 기반 (quickCheck 지정 포스트에만 출력) */}
+        {post.quickCheck && <EligibilityQuickCheck config={post.quickCheck} />}
 
         {/* Cycle #70: sourceConfidence='low' 정보 제한 disclaimer — Top 3 보장 시 단일/소수 매체 보도 명시 */}
         {(post as { sourceConfidence?: string }).sourceConfidence === 'low' && (
