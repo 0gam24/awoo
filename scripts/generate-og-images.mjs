@@ -104,7 +104,7 @@ function card({ title, badge, metaLeft, metaRight }) {
         },
         '지',
       ),
-      h('div', { fontSize: 34, fontWeight: 700, color: INK }, '지원금가이드'),
+      h('div', { fontSize: 34, fontWeight: 700, color: INK }, '아우혜택'),
     ),
     // 중앙: 배지 + 제목
     h(

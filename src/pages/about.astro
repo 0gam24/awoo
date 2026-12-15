@@ -5,7 +5,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 // Organization JSON-LD는 BaseLayout이 사이트와이드로 출력 (Cycle #1 P0-2)
 // → 본 페이지 inline orgSchema 제거 (duplicate_@id 회피, Cycle #2 OBSERVE 발견)
 const SITE = {
-  name: '지원금가이드',
+  name: '아우혜택',
   legalName: '스마트데이터샵',
   founder: '김준혁',
   taxId: '406-06-34485',
@@ -20,10 +20,10 @@ const aboutPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   '@id': 'https://awoo.or.kr/about/#aboutpage',
-  name: '사이트 소개 — 지원금가이드',
+  name: '사이트 소개 — 아우혜택',
   url: 'https://awoo.or.kr/about/',
   inLanguage: 'ko-KR',
-  description: '지원금가이드 운영 주체·운영 원칙·편집책임자 소개.',
+  description: '아우혜택(구 지원금가이드) 운영 주체·1차 공식 출처 검수 원칙·편집책임자 소개.',
   mainEntity: { '@id': 'https://awoo.or.kr/#organization' },
   audience: {
     '@type': 'PeopleAudience',
@@ -51,8 +51,8 @@ const aboutPageSchema = {
 ---
 
 <BaseLayout
-  title="지원금가이드 사이트 소개, 운영 주체·편집 원칙·도메인 연혁"
-  description="지원금가이드는 스마트데이터샵이 2026년 4월 시작한 정부 지원금 정보 안내 사이트입니다. 신청 대행 없이 보건복지부·고용노동부·정부24 등 공식 출처로 안내합니다."
+  title="아우혜택 소개, 운영 주체·1차 공고 검수 원칙·도메인 연혁"
+  description="아우혜택은 스마트데이터샵이 2026년 4월 시작한 독립 민간 정책정보 사이트입니다. 신청 대행이나 수수료 없이 보건복지부·고용노동부·정부24 등 1차 공식 출처로만 자격과 신청 방법을 안내합니다."
   activeNav="/about"
   breadcrumbs={[
     { name: '홈', href: '/' },
@@ -64,8 +64,8 @@ const aboutPageSchema = {
       <div class="eyebrow">사이트 소개</div>
       <h1>정부 지원금, 정확한 안내가 먼저입니다</h1>
       <p class="lead">
-        지원금가이드는 정부 지원금을 페르소나(생애·상황) 단위로 정리해 누구나 본인에게
-        맞는 제도를 찾을 수 있도록 돕는 정보 안내 사이트입니다.
+        아우혜택(<code>awoo.or.kr</code>)은 정부·지자체 1차 공식 공고를 검수해 누구나 본인에게 맞는
+        지원금 자격·대상·신청 방법을 확인할 수 있도록 돕는 독립 민간 정책정보 사이트입니다.
       </p>
     </header>
 
@@ -80,10 +80,10 @@ const aboutPageSchema = {
 
       <h2>도메인 및 운영 연혁</h2>
       <p>
-        지원금가이드(<code>awoo.or.kr</code>)는 개인사업자 <strong>스마트데이터샵</strong>이
-        2026년 4월부터 새롭게 운영 중인 독립 민간 정보 안내 사이트입니다.
-        과거 동일 도메인을 사용했던 타 기관·캠페인·블로그와는 전혀 무관하며,
-        대한민국 정부·지자체 공식 공고를 바탕으로 지원금 자격과 계산 도구를 제공합니다.
+        아우혜택(<code>awoo.or.kr</code>, 서비스 개시명 지원금가이드)은 개인사업자 <strong>스마트데이터샵</strong>이
+        2026년 4월부터 새롭게 운영 중인 독립 민간 정책정보 안내 사이트입니다.
+        특정 기관의 대행·알선이나 수수료 없이, 대한민국 정부·지자체 1차 공식 공고만을 바탕으로 지원금 자격과 계산 도구를 제공합니다.
+        과거 동일 도메인을 사용했던 타 기관·캠페인·블로그와는 전혀 무관합니다.
       </p>
 
       <h2>편집책임자</h2>

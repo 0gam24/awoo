@@ -128,7 +128,7 @@ export const POST: APIRoute = async ({ request }) => {
   // Resend 발송
   if (env.RESEND_API_KEY) {
     const adminEmail = env.ADMIN_EMAIL ?? 'smartdatashop@gmail.com';
-    const subject = `[지원금가이드] ${c.subject}`;
+    const subject = `[아우혜택] ${c.subject}`;
     const html = `
       <h2>새 문의가 도착했습니다</h2>
       <p><strong>이름</strong>: ${escapeHtml(c.name)}</p>

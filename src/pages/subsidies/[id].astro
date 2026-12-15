@@ -194,7 +194,7 @@ const shouldNoindexSubsidy = !isCuratedSubsidy && (isLocalGov24 || s.amount <= 0
 ---
 
 <BaseLayout
-  title={s.title.includes(s.agency) ? `${s.title} | 지원금가이드` : `${s.title} — ${s.agency} | 지원금가이드`}
+  title={s.title.includes(s.agency) ? `${s.title} | 아우혜택` : `${s.title} — ${s.agency} | 아우혜택`}
   description={metaDescription}
   ogImage={`/og/subsidies/${s.id}.png`}
   activeNav="/subsidies/"
@@ -258,7 +258,7 @@ const shouldNoindexSubsidy = !isCuratedSubsidy && (isLocalGov24 || s.amount <= 0
             </a>
           )}
           <p class="disclaimer">
-            지원금가이드는 정보 안내 사이트로, 신청 대행은 하지 않습니다.
+            아우혜택은 정보 안내 사이트로, 신청 대행은 하지 않습니다.
             실제 신청은 정부24·복지로 등 공식 사이트에서 진행됩니다.
           </p>
           {(lastVerifiedKR || isStaleItem) && (

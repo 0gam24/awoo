@@ -43,7 +43,8 @@ export function buildOrganization(opts: { withAddress?: boolean } = {}) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
-    name: '지원금가이드',
+    name: '아우혜택',
+    alternateName: ['아우혜택 지원금가이드', '지원금가이드'],
     legalName: ORG.legalName,
     url: SITE_URL,
     logo: `${SITE_URL}/icon-512.png`,
@@ -71,7 +72,8 @@ export function buildOrganization(opts: { withAddress?: boolean } = {}) {
         }
       : {}),
     inLanguage: 'ko-KR',
-    description: '정부 지원금을 페르소나·상황 단위로 정리한 정보 안내 사이트. 스마트데이터샵 운영.',
+    description:
+      '정부·지자체 1차 공식 공고를 검수해 정부 지원금 자격·대상·신청 방법을 안내하는 독립 민간 정책정보 사이트. 스마트데이터샵 운영, 신청 대행·수수료 없음.',
     // Cycle #20: 영역 + 전문성 신호 (knowledge graph entity 강화)
     areaServed: { '@type': 'Country', name: '대한민국', identifier: 'KR' },
     knowsAbout: [
@@ -102,7 +104,8 @@ export function buildWebSite() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
-    name: '지원금가이드',
+    name: '아우혜택',
+    alternateName: '아우혜택 · 정부 지원금 자격 가이드',
     url: SITE_URL,
     inLanguage: 'ko-KR',
     publisher: { '@id': `${SITE_URL}/#organization` },
@@ -154,7 +157,7 @@ export function buildBreadcrumb(items: BreadcrumbItem[], pageUrl?: string) {
     // 네이버 BreadcrumbList 가이드: "top"·"홈" 같은 일반 단어 대신 페이지를 설명하는 이름,
     // item은 { @id, name } 형태(네이버 예제). ListItem.name은 구글 호환을 위해 함께 둔다.
     itemListElement: items.map((item, idx) => {
-      const name = item.name === '홈' ? '지원금가이드' : item.name;
+      const name = item.name === '홈' ? '아우혜택' : item.name;
       const url = item.href.startsWith('http') ? item.href : `${SITE_URL}${item.href}`;
       return {
         '@type': 'ListItem',

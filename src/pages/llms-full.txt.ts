@@ -112,7 +112,7 @@ export const GET: APIRoute = async () => {
 
   const lines: string[] = [];
 
-  lines.push('# 지원금가이드 — 정부 지원금 가이드 (전체 핵심 콘텐츠 합본)');
+  lines.push('# 아우혜택 — 정부 지원금 가이드 (전체 핵심 콘텐츠 합본)');
   lines.push('');
   lines.push('> 전 국민 대상 정부 지원금을 페르소나(생애·상황) 단위로 정리한 정보 안내 사이트.');
   lines.push('> 신청 대행 없음, 정부 공식 사이트로 안내. 운영: 스마트데이터샵 (대표 김준혁).');

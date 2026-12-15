@@ -66,7 +66,7 @@ const GONE_HTML = `<!doctype html>
 <title>삭제된 주소 (410)</title>
 </head>
 <body>
-<p>이 주소의 페이지는 영구 삭제됐습니다. <a href="https://awoo.or.kr/">지원금가이드 첫 화면으로 가기</a></p>
+<p>이 주소의 페이지는 영구 삭제됐습니다. <a href="https://awoo.or.kr/">아우혜택 첫 화면으로 가기</a></p>
 </body>
 </html>
 `;

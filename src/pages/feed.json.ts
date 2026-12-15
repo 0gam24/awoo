@@ -52,7 +52,7 @@ export const GET: APIRoute = async () => {
 
   const feed = {
     version: 'https://jsonfeed.org/version/1.1',
-    title: '지원금가이드 — 오늘의 정책 이슈',
+    title: '아우혜택 — 오늘의 정책 이슈',
     home_page_url: `${SITE}/issues/`,
     feed_url: `${SITE}/feed.json`,
     description:

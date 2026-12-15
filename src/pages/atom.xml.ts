@@ -71,7 +71,7 @@ export const GET: APIRoute = async () => {
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko-KR">
-  <title>지원금가이드 — 오늘의 정책 이슈</title>
+  <title>아우혜택 — 오늘의 정책 이슈</title>
   <link href="${SITE}/issues/" />
   <link href="${SITE}/atom.xml" rel="self" type="application/atom+xml" />
   <id>${SITE}/atom.xml</id>

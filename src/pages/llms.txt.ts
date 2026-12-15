@@ -44,7 +44,7 @@ export const GET: APIRoute = async () => {
   const situations = situationsData as SituationLite[];
 
   const lines: string[] = [];
-  lines.push('# 지원금가이드');
+  lines.push('# 아우혜택');
   lines.push('');
   lines.push('> 전 국민 대상 정부 지원금을 페르소나(생애·상황) 단위로 정리한 정보 안내 사이트.');
   lines.push('> 신청 대행 없이 정부 공식 사이트로 안내합니다.');

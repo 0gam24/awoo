@@ -70,7 +70,7 @@ export const GET: APIRoute = async () => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>지원금가이드 — 오늘의 정책 이슈</title>
+    <title>아우혜택 — 오늘의 정책 이슈</title>
     <link>${SITE}/issues/</link>
     <atom:link href="${SITE}/feed-issues.xml" rel="self" type="application/rss+xml" />
     <description>이번 주 가장 화제인 정부 지원금 정책 이슈. 자격·금액·신청 방법까지 한 페이지 요약.</description>

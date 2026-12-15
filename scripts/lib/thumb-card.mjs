@@ -730,7 +730,7 @@ export function buildThumbCard(post, dateStr) {
           },
           '지',
         ),
-        h('div', { fontSize: 28, fontWeight: 700, color: INK }, '지원금가이드'),
+        h('div', { fontSize: 28, fontWeight: 700, color: INK }, '아우혜택'),
         h('div', { fontSize: 24, color: MUTED, marginLeft: 12 }, x.date),
       ),
       h(

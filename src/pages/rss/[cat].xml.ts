@@ -89,7 +89,7 @@ export const GET: APIRoute = async ({ params }) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>지원금가이드 — ${escapeXml(ko)} 이슈</title>
+    <title>아우혜택 — ${escapeXml(ko)} 이슈</title>
     <link>${SITE}/issues/</link>
     <atom:link href="${SITE}/rss/${cat}.xml" rel="self" type="application/rss+xml" />
     <description>${escapeXml(ko)} 분야 정부 지원금 정책 이슈만 모아 구독하세요.</description>
