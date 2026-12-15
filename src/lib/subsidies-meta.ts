@@ -35,11 +35,34 @@ export function parseGovDate(s: string): number {
   return new Date(+match[1], +match[2] - 1, +match[3]).getTime();
 }
 
-/** slug → regDate(ms) 맵 (빌드타임 1회 계산) */
+/** 'YYYYMMDDHHmmss' (또는 'YYYYMMDD') → UTC ISO 문자열 (로컬 타임존 의존 배제) */
+export function parseGovDateISO(s: string): string | undefined {
+  if (!s) return undefined;
+  const full = s.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/);
+  if (full?.[1] && full[2] && full[3] && full[4] && full[5] && full[6]) {
+    const ts = Date.parse(
+      `${full[1]}-${full[2]}-${full[3]}T${full[4]}:${full[5]}:${full[6]}+09:00`,
+    );
+    return Number.isNaN(ts) ? undefined : new Date(ts).toISOString();
+  }
+  const day = s.match(/^(\d{4})(\d{2})(\d{2})/);
+  if (day?.[1] && day[2] && day[3]) {
+    return `${day[1]}-${day[2]}-${day[3]}T00:00:00.000Z`;
+  }
+  return undefined;
+}
+
+/** slug → regDate(ms) / regDateISO / modDateISO 맵 (빌드타임 1회 계산) */
 const slugToReg = new Map<string, number>();
+const slugToRegISO = new Map<string, string>();
+const slugToModISO = new Map<string, string>();
 for (const entry of Object.values(m.items ?? {})) {
   const ts = parseGovDate(entry.regDate);
   if (ts) slugToReg.set(entry.slug, ts);
+  const regIso = parseGovDateISO(entry.regDate);
+  if (regIso) slugToRegISO.set(entry.slug, regIso);
+  const modIso = parseGovDateISO(entry.modDate ?? entry.regDate);
+  if (modIso) slugToModISO.set(entry.slug, modIso);
 }
 
 export const NEW_WINDOW_DAYS = 14;
@@ -66,8 +89,12 @@ export function recentlyAddedSlugs(limit = 12): Array<{ slug: string; regDate: n
 
 /** ISO 형식 등록일 (RSS·sitemap·JSON-LD용) */
 export function getRegDateISO(slug: string): string | undefined {
-  const ts = slugToReg.get(slug);
-  return ts ? new Date(ts).toISOString() : undefined;
+  return slugToRegISO.get(slug);
+}
+
+/** ISO 형식 수정일 (modDate 우선, 없으면 regDate 폴백) */
+export function getModDateISO(slug: string): string | undefined {
+  return slugToModISO.get(slug);
 }
 
 /** slug → lastVerifiedAt(ms) 맵 (sync 회차에서 갱신됨) */

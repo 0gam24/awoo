@@ -10,6 +10,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 
+import { issueLastmodISO } from './src/lib/issue-modified.mjs';
 import { issueUrlPath } from './src/lib/issue-url.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -23,13 +24,39 @@ try {
   );
   for (const entry of Object.values(manifest.items ?? {})) {
     const r = entry.modDate ?? entry.regDate;
-    if (typeof r === 'string' && r.length >= 8) {
+    if (typeof r !== 'string') continue;
+    if (r.length >= 14) {
+      const ts = Date.parse(
+        `${r.slice(0, 4)}-${r.slice(4, 6)}-${r.slice(6, 8)}T${r.slice(8, 10)}:${r.slice(10, 12)}:${r.slice(12, 14)}+09:00`,
+      );
+      if (!Number.isNaN(ts)) {
+        slugToLastmod.set(entry.slug, new Date(ts).toISOString());
+      }
+    } else if (r.length >= 8) {
       const iso = `${r.slice(0, 4)}-${r.slice(4, 6)}-${r.slice(6, 8)}T00:00:00.000Z`;
       slugToLastmod.set(entry.slug, iso);
     }
   }
 } catch {
   // manifest 없으면 lastmod 미주입 (정적 fallback)
+}
+try {
+  const curatedDir = join(__dirname, 'src/data/subsidies/_curated');
+  for (const f of readdirSync(curatedDir)) {
+    if (!f.endsWith('.json') || f.startsWith('_')) continue;
+    try {
+      const entry = JSON.parse(readFileSync(join(curatedDir, f), 'utf8'));
+      const rawDate = entry.updatedAt ?? entry.publishedAt;
+      if (typeof rawDate === 'string' && entry.id) {
+        const ts = Date.parse(rawDate);
+        if (!Number.isNaN(ts)) {
+          slugToLastmod.set(entry.id, new Date(ts).toISOString());
+        }
+      }
+    } catch {}
+  }
+} catch {
+  // curated 폴더 미존재 시 무시
 }
 
 // Cycle #11 P2-8: 영구 포스트 publishedAt → lastmod (sitemap freshness)
@@ -48,13 +75,8 @@ try {
       try {
         const post = JSON.parse(readFileSync(join(dayPath, f), 'utf8'));
         const slug = f.replace(/\.json$/, '');
-        // lastmod = 발행일과 updates 정정 이력 중 가장 최신 (freshness 신호 정확화)
-        let iso = post.publishedAt || `${dirent.name}T00:00:00.000Z`;
-        for (const u of post.updates ?? []) {
-          if (u?.date && `${u.date}T00:00:00.000Z` > iso) iso = `${u.date}T00:00:00.000Z`;
-        }
         // 무날짜 URL(2026-07-10 이후 발행분)과 날짜 경로(그 이전) 모두 실제 URL 기준으로 매핑
-        issuePostLastmod.set(issueUrlPath(dirent.name, slug), iso);
+        issuePostLastmod.set(issueUrlPath(dirent.name, slug), issueLastmodISO(dirent.name, post));
       } catch {}
     }
   }

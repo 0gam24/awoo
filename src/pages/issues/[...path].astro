@@ -8,7 +8,7 @@ import { buildImageObject } from '@/lib/schema';
 import { paragraphsAndLists } from '@/lib/inline-markdown';
 import { issuePathParam, issueUrlPath } from '@/lib/issue-url.mjs';
 import { issueGateReason } from '@/lib/issue-gate.mjs';
-import { issueModifiedDate } from '@/lib/issue-modified.mjs';
+import { issueLastmodISO, issueModifiedDate } from '@/lib/issue-modified.mjs';
 import { buildRelatedMap } from '@/lib/related-posts.mjs';
 import { type GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
@@ -169,7 +169,7 @@ const curatedHubTerms = (Object.values(hubCfgModules)[0]?.default?.hubs ?? [])
 // 2026-11-18: 목록(홈·/issues/·/issues/all/)과 같은 함수 — 발행일 이후 실제 수정일만.
 const updates = post.updates ?? [];
 const modifiedDate = issueModifiedDate(post.date, post);
-const lastSeenIso = modifiedDate ? `${modifiedDate}T00:00:00.000Z` : post.publishedAt;
+const lastSeenIso = issueLastmodISO(post.date, post);
 const isUpdated = modifiedDate != null && modifiedDate > post.date;
 // 연속 일수가 없는 글에 "일 연속 화제"(숫자 빠진 배지)를 띄우지 않는다 — 118편(네이버 '자극적 표현' 회피)
 const hasStreak = typeof post.freshness?.daysActive === 'number' && post.freshness.daysActive >= 2;

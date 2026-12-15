@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import noindexPaths from '@/data/noindex-paths.json';
 import { passesIssueGate } from '@/lib/issue-gate.mjs';
+import { issueLastmodISO } from '@/lib/issue-modified.mjs';
 import { issueUrlPath } from '@/lib/issue-url.mjs';
 
 // Cycle #33: Google News sitemap — 영구 포스트만 대상 (NewsArticle 자격)
@@ -10,6 +11,7 @@ import { issueUrlPath } from '@/lib/issue-url.mjs';
 interface PostMeta {
   title: string;
   publishedAt: string;
+  dateModified?: string;
   date: string;
   tags?: string[];
   updates?: Array<{ date?: string; note?: string }>;
@@ -49,12 +51,7 @@ export const GET: APIRoute = () => {
     if (EXCLUDED_PATHS.has(path)) continue;
 
     const publishedAt = mod.default.publishedAt || `${date}T00:00:00.000Z`;
-    let lastmod = publishedAt;
-    for (const u of mod.default.updates ?? []) {
-      if (u?.date && `${u.date}T00:00:00.000Z` > lastmod) {
-        lastmod = `${u.date}T00:00:00.000Z`;
-      }
-    }
+    const lastmod = issueLastmodISO(date, mod.default);
 
     allValid.push({
       url: `https://awoo.or.kr${path}`,

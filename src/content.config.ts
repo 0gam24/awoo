@@ -58,6 +58,8 @@ const subsidies = defineCollection({
       // 신청이 끝났지만 검색 수요가 남아 페이지를 유지하는 사업의 안내(2026-10-14).
       // 이 값이 있으면 sweep-stale이 status '마감'이어도 _archived로 옮기지 않는다.
       closedNote: z.string().optional(),
+      publishedAt: z.string().optional(),
+      updatedAt: z.string().optional(),
     })
     // 기한이 확실히 지난 사업은 빌드 시점에 '마감'으로 본다(2026-10-30). 보조금24 동기화가 멈추면
     // 마감 사업이 '신청 가능'으로 남아 네이버 스팸 정책 '사용자 혼동'에 걸린다. 원본 파일은 건드리지 않아
