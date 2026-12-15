@@ -24,4 +24,4 @@
    - `/sitemap-index.xml`, 자식 사이트맵 4종, `/sitemap-news.xml`(빈 `urlset` 0건), `/ads.txt`, `AdsBot-Google` HTTP 200 확인
 5. **외부 유입 및 색인 요청**:
    - `C:\00 Bibe_Coding\#3 Multi_Code_Web\sns-research\2026-12-15-awoo-threads-drafts.md`의 3편을 라이브 URL 확인 직후 Threads에 순차 게시
-   - GSC(`kjh791213@gmail.com`)에서 핵심 계산기·심층 가이드 7개 및 신규 글 3편 수동 색인 생성 요청
+   - GSC(`kjh791213@gmail.com`)에서 2026-12-15 수동 요청한 핵심 계산기·심층 가이드 7개의 색인 반영 여부를 3~5일 후 확인하고, 신규 배포된 글 3편의 수동 색인 생성 요청을 진행
