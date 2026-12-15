@@ -6,7 +6,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://wcs.pstatic.net https://*.googlesyndication.com https://*.googleadservices.com https://adservice.google.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://wcs.naver.net https://wcs.naver.com https://*.googlesyndication.com https://*.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google; frame-src https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://wcs.pstatic.net https://*.googlesyndication.com https://*.googleadservices.com https://adservice.google.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.clarity.ms https://*.clarity.ms https://wcs.naver.net https://wcs.naver.com https://*.googlesyndication.com https://*.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google; frame-src https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.adtrafficquality.google; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
   X-XSS-Protection: 1; mode=block
 
 # 정적 자산 — 1년 immutable 캐시
@@ -29,7 +29,13 @@
 # Cycle #34: SEO 핵심 파일 캐시 — sitemap·llms·feed (1시간 엣지 캐시 + SWR)
 /sitemap-index.xml
   Cache-Control: public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400
-/sitemap-0.xml
+/sitemap-issues.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400
+/sitemap-subsidies.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400
+/sitemap-guides-calc.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400
+/sitemap-hubs.xml
   Cache-Control: public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400
 /sitemap-news.xml
   Cache-Control: public, max-age=600, s-maxage=600, stale-while-revalidate=3600

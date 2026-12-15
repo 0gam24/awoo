@@ -89,7 +89,7 @@ const siteNavigation = {
 
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageURL = new URL(ogImage, Astro.site).toString();
-const siteName = '지원금가이드';
+const siteName = '아우혜택';
 
 // AdSense 자동 광고 스위치 (false = 활성, 정책·약관·noindex 페이지는 아래 showAds 가드로 자동 제외)
 const ADS_RECOVERY_PAUSE = false;
@@ -101,6 +101,7 @@ const POLICY_PATHS = new Set([
 ]);
 const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const showAds = !ADS_RECOVERY_PAUSE && !noindex && !POLICY_PATHS.has(normalizedPath);
+const clarityId = (import.meta.env.PUBLIC_CLARITY_ID ?? '').trim();
 ---
 
 <!doctype html>
@@ -259,5 +260,40 @@ const showAds = !ADS_RECOVERY_PAUSE && !noindex && !POLICY_PATHS.has(normalizedP
         window.wcs_do();
       }
     </script>
+
+    {/* Microsoft Clarity — 공용 지연 로드 스니펫 (PUBLIC_CLARITY_ID 미설정·noindex 시 미출력) */}
+    {clarityId && !noindex && (
+      <script is:inline define:vars={{ clarityId }}>
+        ((id) => {
+          if (!id) return;
+          function loadClarity() {
+            if (window.clarity) return;
+            ((c, l, a, r, i) => {
+              c[a] =
+                c[a] ||
+                function () {
+                  (c[a].q = c[a].q || []).push(arguments);
+                };
+              const t = l.createElement(r);
+              t.async = 1;
+              t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(id);
+              const y = l.getElementsByTagName(r)[0];
+              y.parentNode.insertBefore(t, y);
+            })(window, document, 'clarity', 'script');
+          }
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadClarity, { timeout: 3000 });
+          } else {
+            window.addEventListener(
+              'load',
+              () => {
+                window.setTimeout(loadClarity, 1200);
+              },
+              { once: true },
+            );
+          }
+        })(clarityId);
+      </script>
+    )}
   </body>
 </html>
