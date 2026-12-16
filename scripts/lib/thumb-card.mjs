@@ -9,12 +9,22 @@
  * 디자인을 바꾸면 THUMB_VERSION을 올려 전체 재생성.
  */
 
-export const THUMB_VERSION = 'v4';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+
+export const THUMB_VERSION = 'v5';
+
+const EMBLEM_PATH = join(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../assets/brand/awoo-emblem-512.png',
+);
+const thumbEmblemBuf = await sharp(EMBLEM_PATH).resize(88, 88, { fit: 'cover' }).png().toBuffer();
+const thumbEmblemDataUri = `data:image/png;base64,${thumbEmblemBuf.toString('base64')}`;
 
 const INK = '#161a23';
 const MUTED = '#6b7280';
 const IVORY = '#f8f6f1';
-const BRAND = '#0071e3';
 const SKIN = '#f6cdb8';
 const WHITE = '#ffffff';
 
@@ -714,22 +724,15 @@ export function buildThumbCard(post, dateStr) {
       h(
         'div',
         { display: 'flex', alignItems: 'center', gap: 14 },
-        h(
-          'div',
-          {
+        {
+          type: 'img',
+          props: {
+            src: thumbEmblemDataUri,
             width: 44,
             height: 44,
-            borderRadius: 11,
-            backgroundColor: BRAND,
-            color: WHITE,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 26,
-            fontWeight: 700,
+            style: { width: 44, height: 44, borderRadius: 11 },
           },
-          '지',
-        ),
+        },
         h('div', { fontSize: 28, fontWeight: 700, color: INK }, '아우혜택'),
         h('div', { fontSize: 24, color: MUTED, marginLeft: 12 }, x.date),
       ),

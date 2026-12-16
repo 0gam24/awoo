@@ -72,7 +72,12 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div class="brand-block">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">아</span>
+          <svg class="brand-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#0071e3"></rect>
+            <path fill="#ffffff" d="M32 16c7.3 0 13.2 5.9 13.2 13.2v6.1c0 5.4-4.2 8.7-10.2 12.1-1.9 1.1-4.1 1.1-6 0-6-3.4-10.2-6.7-10.2-12.1v-6.1C18.8 21.9 24.7 16 32 16Z"></path>
+            <path fill="#0071e3" d="M32 20.6a8.8 8.8 0 0 0-8.8 8.8v5.2l4.4-1.6v-3.6a4.4 4.4 0 0 1 8.8 0v3.6l4.4 1.6v-5.2a8.8 8.8 0 0 0-8.8-8.8Z"></path>
+            <path fill="#0071e3" d="M32 31.4 34 36.8 39.2 38.6 34 40.4 32 45.8 30 40.4 24.8 38.6 30 36.8Z"></path>
+          </svg>
           <span class="brand-name">{SITE.name}</span>
         </div>
         <p class="tagline">
@@ -198,14 +203,8 @@ const year = new Date().getFullYear();
   .brand-mark {
     width: 32px;
     height: 32px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--accent);
-    color: var(--on-accent);
-    border-radius: 8px;
-    font-size: 18px;
-    font-weight: 700;
+    display: block;
+    flex-shrink: 0;
   }
 
   .tagline {

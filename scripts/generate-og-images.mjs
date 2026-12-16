@@ -32,7 +32,11 @@ const OG_DIR = join(ROOT, 'public', 'og');
 const MANIFEST_PATH = join(OG_DIR, '_manifest.json');
 
 /** 디자인 바꾸면 올려서 전체 재생성 */
-const TEMPLATE_VERSION = 'v1';
+const TEMPLATE_VERSION = 'v2';
+
+const EMBLEM_PATH = join(ROOT, 'assets/brand/awoo-emblem-512.png');
+const emblemBuf = await sharp(EMBLEM_PATH).resize(112, 112, { fit: 'cover' }).png().toBuffer();
+const emblemDataUri = `data:image/png;base64,${emblemBuf.toString('base64')}`;
 
 /** 본문 썸네일 WebP — 단색 평면 벡터 카드라 무손실이 lossy보다 작고(≈20KB) 글자 번짐도 없다 */
 const WEBP_OPTS = { lossless: true };
@@ -88,22 +92,15 @@ function card({ title, badge, metaLeft, metaRight }) {
     h(
       'div',
       { display: 'flex', alignItems: 'center', gap: 18 },
-      h(
-        'div',
-        {
+      {
+        type: 'img',
+        props: {
+          src: emblemDataUri,
           width: 56,
           height: 56,
-          borderRadius: 14,
-          backgroundColor: BRAND,
-          color: '#ffffff',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: 32,
-          fontWeight: 700,
+          style: { width: 56, height: 56, borderRadius: 14 },
         },
-        '지',
-      ),
+      },
       h('div', { fontSize: 34, fontWeight: 700, color: INK }, '아우혜택'),
     ),
     // 중앙: 배지 + 제목
@@ -263,19 +260,18 @@ for (const job of jobs) {
 await writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 
 // ─────────────────────────────────────────────────────────────
-// PNG 앱 아이콘 — favicon.svg 래스터화 (iOS/PWA)
+// PNG 앱 아이콘 — 브랜드 심볼(assets/brand/awoo-emblem-512.png) 기반 (iOS/PWA)
 // ─────────────────────────────────────────────────────────────
-const faviconSvg = await readFile(join(ROOT, 'public/favicon.svg'), 'utf8');
 for (const [file, size] of [
   ['apple-touch-icon.png', 180],
   ['icon-192.png', 192],
   ['icon-512.png', 512],
 ]) {
   const out = join(ROOT, 'public', file);
-  if (existsSync(out)) continue;
-  // favicon.svg는 글자를 외곽선(path)으로 담아 글꼴이 필요 없다(scripts/generate-icons.mjs).
-  // font 옵션을 넘기면 fitTo가 무시돼 64px로 나오던 문제가 있었다(2026-10-30 확인) — 넘기지 않는다.
-  const png = new Resvg(faviconSvg, { fitTo: { mode: 'width', value: size } }).render().asPng();
+  const png = await sharp(EMBLEM_PATH)
+    .resize(size, size, { fit: 'cover' })
+    .png({ compressionLevel: 9 })
+    .toBuffer();
   await writeFile(out, png);
   console.log(`[og] 아이콘 생성: ${file} (${size}px)`);
 }

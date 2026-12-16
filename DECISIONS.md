@@ -14,6 +14,7 @@
 | 2026-12-15 | Google 2026년 12월 코어 업데이트 종료 전까지 `git push` · `main` 병합 · Cloudflare 배포 보류 | `https://status.search.google.com/incidents.json` 실측 상 `December 2026 core update`가 `SERVICE_INFORMATION`(미종료) 상태이므로 모든 변경은 `prep/2026-12-09-seo-btr-cwv` 로컬 커밋까지만 진행 | 업데이트 진행 중 대규모 브랜드·사이트맵 변경 즉시 배포 | 아래 체크리스트 순서대로 코어 업데이트 종료 확인 후 배포 실행 |
 | 2026-12-15 | 이슈 `lastmod` 11-11 일괄 고정(171건) 실제 수정 시각 교정 및 `/subsidies/` 기준일·작성자 구조화 데이터 보강 | `updates[].date`가 같은 날 `dateModified` 시·분·초를 덮어쓰던 로직을 `issueLastmodISO`로 교정(자정 일괄 171건→7건, 최다 3.3%), 4개 자식 사이트맵 분리(`sitemap-0.xml` 제거) 및 `/subsidies/` 148개 전체에 `WebPage` JSON-LD(`datePublished`/`dateModified`/`author`)·`<time>`·`rel="author"` 적용 후 `check`·`build`·`audit:schema` 통과 | 일 단위 날짜로 덮어쓰기 및 지원금 페이지 작성자·날짜 신호 생략 | 코어 업데이트 종료 확인 후 `prep/2026-12-09-seo-btr-cwv` 변경분과 함께 배포 및 라이브 재감사 |
 | 2026-12-15 | 코어 업데이트 시작 전 선제 프로덕션 배포 결정 (`main` 병합·배포) | `https://status.search.google.com/incidents.json` 실측 상 `December 2026 core update`가 아직 미시작(예고 상태, 진행 중 롤아웃 0건)이고, 연말~1월 초 검색 수요 적기 확보 및 정리된 상태로 업데이트를 맞이하기 위해 대표님 승인 하에 즉시 배포 결정 | 코어 업데이트 종료까지 무기한 배포 보류 | 배포 직후 라이브 200·사이트맵·구조화 데이터 실측 후 Threads 5편 게시 및 GSC 5편 색인 요청 |
+| 2026-12-16 | `아우혜택` 전용 브랜드 심볼 제작 및 파비콘·앱 아이콘·헤더/푸터·OG 카드 982건 일괄 교체 | 기존 `'지'`/`'지원금가이드'`가 남아 있던 파비콘·앱 아이콘·기본 `og-default.png`·글별 공유 카드(982장)와 상단/하단 로고 마크를 도형 브랜드 심볼(`assets/brand/awoo-emblem-512.png` 기반)로 통일 후 로컬 빌드·시각 검증 통과 | 단순 글자(`아`/`지`) 마크 유지 | 프로덕션 배포 후 파비콘·OG·홈 로고 마크 라이브 확인 |
 
 ---
 
